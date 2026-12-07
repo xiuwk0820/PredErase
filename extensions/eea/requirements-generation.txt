@@ -1,0 +1,5 @@
+numpy
+pillow
+opencv-python
+transformers==5.18.0
+diffusers==0.40.0

@@ -2,6 +2,8 @@
 
 # PredErase
 
+**New: [Explicit Effect Attribution (EEA)](extensions/eea/README.md)** · [EEA project page](https://xiuwk0820.github.io/PredErase/eea-project/)
+
 **Training-Free Object-and-Effect Removal<br>with Predictive Latent Guidance**
 
 [![arXiv](https://img.shields.io/badge/arXiv-2609.00956-b31b1b.svg)](https://arxiv.org/abs/2609.00956)

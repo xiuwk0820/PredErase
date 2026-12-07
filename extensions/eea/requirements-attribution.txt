@@ -1,0 +1,4 @@
+numpy
+pillow
+safetensors
+transformers==4.56.2
