@@ -1,147 +1,123 @@
 <div align="center">
 
-# PredErase
+# Erasing the Haunt
+### Explicit Effect Attribution for Object Removal
 
-**New: [Explicit Effect Attribution (EEA)](extensions/eea/README.md)** · [EEA project page](https://xiuwk0820.github.io/PredErase/eea-project/)
+**Remove the object. Address the effects it leaves behind.**
 
-**Training-Free Object-and-Effect Removal<br>with Predictive Latent Guidance**
+Waikit Xiu · Qiang Lu · Junbiao Chen · Ziyu Lin · Zhiwei Chen · Xiying Li · Xinhu Zheng
 
-[![arXiv](https://img.shields.io/badge/arXiv-2609.00956-b31b1b.svg)](https://arxiv.org/abs/2609.00956)
-[![GitHub](https://img.shields.io/badge/GitHub-PredErase-black?logo=github)](https://github.com/xiuwk0820/PredErase)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![training-free](https://img.shields.io/badge/code-training--free-0A7B3E)](https://github.com/xiuwk0820/PredErase)
+[![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](#installation)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.9.1-EE4C2C?logo=pytorch&logoColor=white)](#installation)
+[![Model](https://img.shields.io/badge/EEA-checkpoint-3B82A0)](#model-weights)
 
-[Waikit Xiu](https://github.com/xiuwk0820)<sup>1</sup>&nbsp;&nbsp;
-Qiang Lu<sup>2</sup>&nbsp;&nbsp;
-Junbiao Chen<sup>2</sup>&nbsp;&nbsp;
-Xiying Li<sup>2,*</sup>
+[Overview](#overview) · [Installation](#installation) · [Model weights](#model-weights) · [Inference](#inference) · [Project status](#project-status)
 
-<sup>1</sup>The University of Hong Kong&nbsp;&nbsp;
-<sup>2</sup>Sun Yat-sen University<br>
-[xiuwk0820@connect.hku.hk](mailto:xiuwk0820@connect.hku.hk) (Waikit Xiu)
-&nbsp;·&nbsp;
-<sup>*</sup>Corresponding author
+<img src="assets/teaser.png" width="100%" alt="EEA object removal examples and comparisons">
 
-[**Paper**](https://arxiv.org/abs/2609.00956)
-&nbsp;·&nbsp;
-[**Code**](https://github.com/xiuwk0820/PredErase)
-&nbsp;·&nbsp;
-[**BibTeX**](#citation)
-
-<img src="./assets/teaser_results.png" width="100%" alt="PredErase teaser: object-and-effect removal">
-
-<em>Instance-only masks (red). PredErase removes the object together with cast shadows and contact shading — no paired training, no weight updates.</em>
+<sub>Selected objects are shown in coral and edit support in blue. The upper support overlays are AI-assisted illustrations, not EEA predictions. The lower rows compare removal methods.</sub>
 
 </div>
 
----
+## Overview
 
-Object-and-effect removal is not the same as filling a hole. A frozen inpainter constrained to \(M_{\mathrm{obj}}\) often leaves shadows and contact shading on the support. **PredErase** keeps **FLUX.2-klein-4B** and **I-JEPA ViT-H/14** frozen, and only steers latents at test time:
+Removing an object also means addressing its visual footprint: shadows and reflections can extend well beyond the object mask. **Explicit Effect Attribution (EEA)** predicts these external effects before reconstruction and turns them into an instance-specific editing region.
 
-1. **Where to edit** — a contact-aware geometric prior expands the user mask into \(M_{\mathrm{flux}}\).
-2. **What to reconstruct** — a cached I-JEPA hole prediction guides sparse projected updates inside that support.
-3. **What not to touch** — packed-latent locking pins coordinates outside the editable region.
+Given an image and a selected-object mask, EEA predicts an effect probability map using frozen DINOv3 features. The predicted support is combined with the object mask and passed to a frozen generator; source compositing preserves pixels outside the edit region.
 
-Evaluated on **RemovalBench**, **RORD-Val**, and **DEFACTO-Val** under the OmniEraser / SmartEraser protocols.
+```text
+image + object mask → EEA effect map → editing support → frozen generator → result
+```
 
-The Python package path remains `erase_world` (legacy import); the project name is PredErase.
+## Installation
 
-<div align="center">
-<img src="./assets/erase_world_pipeline.png" width="100%" alt="PredErase pipeline">
-</div>
-<p align="center"><em>Pipeline: gray-fill + frozen I-JEPA target (top), contact-band \(M_{\mathrm{flux}}\) (bottom), sparse guidance on frozen FLUX.2-klein-4B (center).</em></p>
+The attribution and generation stages use **separate Python 3.10 environments** because they require different Transformers versions. A CUDA GPU and a CUDA-compatible PyTorch installation are required for both stages.
 
-## Qualitative
-
-<div align="center">
-<img src="./assets/qualitative_comparison.png" width="100%" alt="Qualitative comparison on RemovalBench">
-</div>
-<p align="center"><em>RemovalBench, instance-only masks. Left to right: Input, mask, native FLUX.2, OmniEraser, <b>ours</b>, clean plate.</em></p>
-
-## Setup
+Clone this repository:
 
 ```bash
-git clone https://github.com/xiuwk0820/PredErase.git
-cd PredErase
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-huggingface-cli login   # accept FLUX.2-klein-4B
+git clone https://github.com/xiuwk0820/EEA.git
+cd EEA
 ```
 
-| Checkpoint | Source |
-|------------|--------|
-| FLUX.2-klein-4B | `black-forest-labs/FLUX.2-klein-4B` |
-| I-JEPA ViT-H/14-1K | Meta `IN1K-vit.h.14-300e.pth.tar` → `./checkpoints/` or `~/.cache/erase-world/` |
-
-Datasets (not shipped): see [`docs/DATA.md`](docs/DATA.md).
-
-## Quick start
+### 1. Attribution environment
 
 ```bash
-python scripts/run_inference.py \
-  --config configs/default.yaml \
-  --image examples/demo_image.jpg \
-  --mask examples/demo_mask.png \
-  --output outputs/demo.png
+conda create -n eea-attribution python=3.10 -y
+conda activate eea-attribution
+# Install PyTorch 2.9.1 for your CUDA environment first.
+pip install -r requirements-attribution.txt
 ```
 
-Seed-averaged inference (\(S=\{22,\ldots,26\}\), **not** best-of-5):
+### 2. Generation environment
 
 ```bash
-python scripts/run_inference.py ... --seed-average
+conda create -n eea-generation python=3.10 -y
+conda activate eea-generation
+# Install PyTorch 2.9.1 for your CUDA environment first.
+pip install -r requirements-generation.txt
 ```
 
-### Benchmarks
+## Model weights
+
+| Component | Location | Purpose |
+|:--|:--|:--|
+| EEA attribution head | [Download checkpoint](https://github.com/xiuwk0820/EEA/releases/download/eea-v1/eea_head.pt) | Deployed checkpoint, update 1500 |
+| DINOv3 ViT-H+ | Obtain from the official provider | Frozen visual encoder |
+| FLUX.2 [klein] 9B | Obtain from the official provider | Frozen image reconstruction |
+
+Access and use of third-party weights are subject to their respective terms. The DINOv3 directory passed below must contain the Transformers configuration and `model.safetensors`.
+
+Download `eea_head.pt` to the repository root before running attribution.
+
+## Inference
+
+For each example, provide an image and an object mask:
+
+```text
+inputs/
+├── image.png
+└── object_mask.png
+```
+
+### 1. Predict the editing support
+
+Provide an RGB image and a same-sized grayscale mask, with the selected object in white.
 
 ```bash
-python scripts/run_benchmark.py \
-  --config configs/default.yaml \
-  --dataset removalbench \
-  --bench-root data/RemovalBench \
-  --output-dir outputs/bench_rb_full \
-  --seed-average
+conda activate eea-attribution
+
+python predict_effect.py \
+  --image inputs/image.png \
+  --mask inputs/object_mask.png \
+  --dino /path/to/dinov3-model \
+  --checkpoint eea_head.pt \
+  --output results
 ```
 
-### Ablations & priors
+This creates `results/effect_probability.png` and `results/edit_mask.png`. The defaults use a 0.50 threshold, a 12-pixel margin, and a maximum generation side of 768 pixels.
+
+### 2. Reconstruct the image
 
 ```bash
-python scripts/run_ablation.py --variant full --image ... --mask ... --output outputs/full.png
-python scripts/run_ablation.py --variant native --image ... --mask ...
-python scripts/run_ablation.py --variant wo_jepa --image ... --mask ...
-python scripts/run_ablation.py --variant prior_clip --image ... --mask ...
-python scripts/run_ablation.py --variant prior_dinov2 --image ... --mask ...
+conda activate eea-generation
+
+python reconstruct.py \
+  --image inputs/image.png \
+  --edit-mask results/edit_mask.png \
+  --model /path/to/FLUX.2-klein-9B \
+  --output results/output.png
 ```
 
-### Metrics
+The default setup uses 14 sampling steps, guidance scale 3.5, and a six-pixel inward feather for source compositing.
 
-```bash
-python scripts/compute_metrics_omnieraser.py \
-  --dataset removalbench --bench-root data/RemovalBench \
-  --pred-dir outputs/bench_rb_full/images
+## Project status
 
-python scripts/compute_metrics_smarteraser.py \
-  --dataset defacto --bench-root data/bench_extracted --bench-format folder \
-  --pred-dir outputs/bench_defacto/images
-```
-
-Paper ↔ code map: [`docs/METHOD_ALIGNMENT.md`](docs/METHOD_ALIGNMENT.md) · reproduce: [`docs/REPRODUCE.md`](docs/REPRODUCE.md)
-
-## Citation
-
-```bibtex
-@article{xiu2026prederase,
-  title={PredErase: Training-Free Object-and-Effect Removal with Predictive Latent Guidance},
-  author={Xiu, Waikit and Lu, Qiang and Chen, Junbiao and Li, Xiying},
-  journal={arXiv preprint arXiv:2609.00956},
-  year={2026},
-  url={https://arxiv.org/abs/2609.00956}
-}
-```
-
-## License
-
-MIT License. Fill and I-JEPA checkpoints remain under their upstream licenses.
+- **2026-12:** Initial attribution and inference code released.
+- **Available:** attribution architecture, deployed head checkpoint, support construction, and FLUX.2 inference entry point.
+- **Verification:** checkpoint loading has been checked. End-to-end GPU verification is in progress.
+- **Planned:** training and benchmark tooling.
 
 ## Acknowledgements
 
-We thank the authors of FLUX.2, I-JEPA, OmniEraser, and SmartEraser for models, benchmarks, and evaluation protocols.
+EEA builds on the [DINOv3](https://github.com/facebookresearch/dinov3), [FLUX](https://github.com/black-forest-labs/flux), and [Diffusers](https://github.com/huggingface/diffusers) ecosystems. We thank their authors for making these resources available.
