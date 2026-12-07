@@ -7,6 +7,8 @@
 
 Waikit Xiu · Qiang Lu · Junbiao Chen · Ziyu Lin · Zhiwei Chen · Xiying Li · Xinhu Zheng
 
+[**🌐 Project Page**](https://xiuwk0820.github.io/EEA/) · [**Code**](https://github.com/xiuwk0820/EEA) · [**Model**](https://github.com/xiuwk0820/EEA/releases/tag/eea-v1)
+
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](#installation)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.9.1-EE4C2C?logo=pytorch&logoColor=white)](#installation)
 [![Model](https://img.shields.io/badge/EEA-checkpoint-3B82A0)](#model-weights)
@@ -115,7 +117,7 @@ The default setup uses 14 sampling steps, guidance scale 3.5, and a six-pixel in
 
 - **2026-12:** Initial attribution and inference code released.
 - **Available:** attribution architecture, deployed head checkpoint, support construction, and FLUX.2 inference entry point.
-- **Verification:** checkpoint loading has been checked. End-to-end GPU verification is in progress.
+- **Verification:** checkpoint loading has been checked; end-to-end GPU inference has not been verified.
 - **Planned:** training and benchmark tooling.
 
 ## Acknowledgements
