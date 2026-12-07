@@ -24,9 +24,11 @@
   .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
   .gallery + .row-label{margin-top:26px}
   .compare{position:relative;overflow:hidden;border-radius:8px;border:1px solid #ddd;background:#e5e5e5;aspect-ratio:1;box-shadow:0 1px 4px #0001}
-  .compare.ober{aspect-ratio:1.22}
+  .compare.ober{aspect-ratio:1}
+  .compare.ober.landscape{aspect-ratio:1.25106}
   .panel{position:absolute;inset:0;background-repeat:no-repeat;background-image:url('assets/paper-generalization.png');background-size:306% 326%}
-  .ober .panel{background-image:url('assets/paper-qualitative.png');background-size:735% 704%}
+  .ober .panel{background-image:url('assets/paper-qualitative.png');background-size:728.262% 575.478%}
+  .ober.landscape .panel{background-size:728.262% 719.956%}
   .after{clip-path:inset(0 0 0 50%)}
   .line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:white;transform:translateX(-50%);pointer-events:none}
   .handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:43px;height:43px;border:2px solid #fff;border-radius:50%;background:#2226;color:#fff;font-size:19px;box-shadow:0 1px 6px #0005;pointer-events:none}
@@ -61,9 +63,9 @@
   </div>
   <p class="row-label">OBER-Test examples</p>
   <div class="gallery">
-    <div class="compare ober"><div class="panel" style="background-position:0% 0%"></div><div class="panel after" style="background-position:83.2% 0%"></div><span class="line"></span><span class="handle">‹ ›</span><span class="tag left">Input + mask</span><span class="tag right">EEA</span><input type="range" min="0" max="100" value="50" aria-label="Compare OBER first example"></div>
-    <div class="compare ober"><div class="panel" style="background-position:0% 21%"></div><div class="panel after" style="background-position:83.2% 21%"></div><span class="line"></span><span class="handle">‹ ›</span><span class="tag left">Input + mask</span><span class="tag right">EEA</span><input type="range" min="0" max="100" value="50" aria-label="Compare OBER second example"></div>
-    <div class="compare ober"><div class="panel" style="background-position:0% 42%"></div><div class="panel after" style="background-position:83.2% 42%"></div><span class="line"></span><span class="handle">‹ ›</span><span class="tag left">Input + mask</span><span class="tag right">EEA</span><input type="range" min="0" max="100" value="50" aria-label="Compare OBER third example"></div>
+    <div class="compare ober"><div class="panel" style="background-position:0% 0%"></div><div class="panel after" style="background-position:83.3337% 0%"></div><span class="line"></span><span class="handle">‹ ›</span><span class="tag left">Input + mask</span><span class="tag right">EEA</span><input type="range" min="0" max="100" value="50" aria-label="Compare OBER first example"></div>
+    <div class="compare ober"><div class="panel" style="background-position:0% 22.0216%"></div><div class="panel after" style="background-position:83.3337% 22.0216%"></div><span class="line"></span><span class="handle">‹ ›</span><span class="tag left">Input + mask</span><span class="tag right">EEA</span><input type="range" min="0" max="100" value="50" aria-label="Compare OBER second example"></div>
+    <div class="compare ober landscape"><div class="panel" style="background-position:0% 42.2597%"></div><div class="panel after" style="background-position:83.3337% 42.2597%"></div><span class="line"></span><span class="handle">‹ ›</span><span class="tag left">Input + mask</span><span class="tag right">EEA</span><input type="range" min="0" max="100" value="50" aria-label="Compare OBER third example"></div>
   </div>
   <p class="hint">Drag to compare. The green outline marks the selected object mask. Examples are taken from the paper.</p>
 </div></section>
