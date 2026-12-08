@@ -11,19 +11,22 @@
   body{margin:0;color:#292929;background:#fff;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   a{color:#246aab;text-decoration:none}a:hover{text-decoration:underline}
   .container{max-width:1120px;padding:0 26px;margin:auto}
-  .hero{text-align:center;padding:50px 0 30px}
-  h1{max-width:1050px;margin:0 auto 18px;font-size:clamp(30px,4vw,47px);line-height:1.2;letter-spacing:-.03em}
+  .hero{text-align:center;padding:36px 0 26px}
+  h1{max-width:1050px;margin:0 auto 14px;font-size:clamp(30px,4vw,47px);line-height:1.2;letter-spacing:-.03em}
   .authors{font-size:18px;line-height:1.8;margin:0 auto;max-width:1050px;color:#246aab}
   .authors sup{font-size:12px;color:#4c4c4c}
   .affiliations{font-size:16px;line-height:1.6;margin:12px 0 0;color:#4d4d4d}
-  .buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:20px 0 0}
+  .buttons{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0 0}
   .button{background:#353535;color:#fff;border-radius:22px;padding:7px 19px;font-size:15px;font-weight:600}
   .button:hover{background:#181818;text-decoration:none}
-  .gallery-band{background:#f4f4f4;padding:28px 0 35px}
+  .gallery-band{background:#f3f5f6;padding:27px 0 34px}
+  .gallery-intro{text-align:center;margin:0 auto 24px;max-width:760px}
+  .gallery-intro h2{font-size:24px;line-height:1.25;margin:0 0 5px;letter-spacing:-.02em}
+  .gallery-intro p{color:#616d77;margin:0;font-size:15px}
   .row-label{font-size:15px;font-weight:700;color:#555;margin:0 0 10px}
   .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
   .gallery + .row-label{margin-top:26px}
-  .compare{position:relative;overflow:hidden;border-radius:8px;border:1px solid #ddd;background:#e5e5e5;aspect-ratio:1;box-shadow:0 1px 4px #0001}
+  .compare{position:relative;overflow:hidden;border-radius:10px;border:1px solid #d8dfe2;background:#e5e5e5;aspect-ratio:1;box-shadow:0 3px 12px #172b3718}
   .compare.ober{aspect-ratio:1}
   .panel{position:absolute;inset:0;background-repeat:no-repeat;background-image:url('assets/paper-generalization.png');background-size:306% 326%}
   .image-panel{position:absolute;inset:0;overflow:hidden}
@@ -44,7 +47,15 @@
   .copy{max-width:900px;margin:auto;font-size:17px;line-height:1.8;text-align:justify}
   .figure{display:block;max-width:100%;height:auto;margin:22px auto 0}
   .caption{max-width:960px;margin:14px auto 0;color:#646464;font-size:14px;line-height:1.6;text-align:center}
-  .framework{background:white;padding:15px;border-radius:8px}
+  .framework{background:white;padding:18px;border:1px solid #e5e9ec;border-radius:12px;box-shadow:0 5px 24px #172b370b}
+  .framework .figure{width:100%;margin:0 auto}
+  .method-steps{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px auto 0}
+  .method-steps span{background:#e7f0f4;color:#365a6d;border-radius:20px;padding:5px 14px;font-size:14px;font-weight:600}
+  .citation{max-width:900px;margin:auto;position:relative;background:#f3f5f6;border:1px solid #e3e8eb;border-radius:12px;padding:22px}
+  .citation pre{margin:0;padding-right:85px;white-space:pre-wrap;overflow-wrap:anywhere;color:#374650;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+  .copy-button{position:absolute;top:16px;right:16px;border:1px solid #cbd5da;background:#fff;color:#354e5b;border-radius:7px;padding:7px 12px;cursor:pointer;font-weight:600}
+  .copy-button:hover{background:#e7f0f4}
+  .copy-button:focus-visible{outline:3px solid #357da6;outline-offset:2px}
   footer{text-align:center;color:#777;font-size:13px;padding:28px}
   @media(max-width:650px){.container{padding:0 16px}.hero{padding:35px 0 24px}.authors{font-size:16px}.affiliations{font-size:14px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.section{padding:38px 0}.section h2{font-size:25px}.copy{text-align:left}.gallery-band{padding:20px 0 25px}}
 </style>
@@ -57,6 +68,7 @@
   <div class="buttons"><a class="button" href="https://arxiv.org/abs/2612.10996">Paper</a><a class="button" href="https://github.com/xiuwk0820/EEA">Code</a><a class="button" href="https://github.com/xiuwk0820/EEA/releases/tag/eea-v1">Model</a><a class="button" href="#method">Method</a></div>
 </div></header>
 <section class="gallery-band"><div class="container">
+  <div class="gallery-intro"><h2>Remove the object. Address its effects.</h2><p>Compare the input and output by dragging the slider.</p></div>
   <p class="row-label">Generalization examples</p>
   <div class="gallery">
     <div class="compare"><div class="panel" style="background-position:0% 0%"></div><div class="panel after" style="background-position:100% 0%"></div><span class="line"></span><span class="handle">‹ ›</span><span class="tag left">Input + mask</span><span class="tag right">Output</span><input type="range" min="0" max="100" value="50" aria-label="Compare cast shadow input and output"></div>
@@ -78,6 +90,7 @@
 <section class="section gray" id="method"><div class="container">
   <h2>EEA Framework</h2>
   <p class="copy">EEA predicts the effects associated with a selected object before reconstruction. Object attention, scene affinity, and spatial refinement contribute to an external-effect field. The field and object mask form an edit support for a frozen generator, with source compositing preserving the image outside that region.</p>
+  <div class="method-steps" aria-label="Method overview"><span>Selected object</span><span>Effect attribution</span><span>Frozen reconstruction</span></div>
   <div class="framework"><img class="figure" src="assets/paper-framework.png" alt="EEA framework from the paper"></div>
   <p class="caption">The framework illustration is from the paper. Images and intermediate maps in the diagram are schematic.</p>
 </div></section>
@@ -88,8 +101,24 @@
   <img class="figure" src="assets/paper-teaser.png" alt="EEA teaser and object removal comparisons">
   <p class="caption">The paper's teaser compares selected-object removal and other methods. Upper support overlays are AI-assisted illustrations, not EEA predictions.</p>
 </div></section>
+<section class="section gray" id="citation"><div class="container">
+  <h2>Citation</h2>
+  <div class="citation"><button class="copy-button" type="button" aria-label="Copy BibTeX citation">Copy</button><pre id="bibtex" tabindex="0">@article{xiu2026erasing,
+  title   = {Erasing the Haunt: Explicit Effect Attribution for Object Removal},
+  author  = {Xiu, Waikit and Lu, Qiang and Chen, Junbiao and Lin, Ziyu and Chen, Zhiwei and Li, Xiying and Zheng, Xinhu},
+  journal = {arXiv preprint arXiv:2612.10996},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.10996}
+}</pre></div>
+</div></section>
 <footer>Erasing the Haunt · Explicit Effect Attribution</footer>
 <script>
+document.querySelector('.copy-button').addEventListener('click', async event => {
+  const button = event.currentTarget;
+  try { await navigator.clipboard.writeText(document.querySelector('#bibtex').textContent); button.textContent = 'Copied!'; }
+  catch { button.textContent = 'Select text'; document.querySelector('#bibtex').focus(); }
+  setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+});
 document.querySelectorAll('.compare').forEach(card => {
   const slider=card.querySelector('input'),after=card.querySelector('.after'),line=card.querySelector('.line'),handle=card.querySelector('.handle');
   function update(){const x=slider.value+'%';after.style.clipPath='inset(0 0 0 '+x+')';line.style.left=x;handle.style.left=x}
