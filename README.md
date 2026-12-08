@@ -120,6 +120,18 @@ The default setup uses 14 sampling steps, guidance scale 3.5, and a six-pixel in
 - **Verification:** checkpoint loading has been checked; end-to-end GPU inference has not been verified.
 - **Planned:** training and benchmark tooling.
 
+## Citation
+
+```bibtex
+@article{xiu2026erasing,
+  title   = {Erasing the Haunt: Explicit Effect Attribution for Object Removal},
+  author  = {Xiu, Waikit and Lu, Qiang and Chen, Junbiao and Lin, Ziyu and Chen, Zhiwei and Li, Xiying and Zheng, Xinhu},
+  journal = {arXiv preprint arXiv:2612.10996},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.10996}
+}
+```
+
 ## Acknowledgements
 
 EEA builds on the [DINOv3](https://github.com/facebookresearch/dinov3), [FLUX](https://github.com/black-forest-labs/flux), and [Diffusers](https://github.com/huggingface/diffusers) ecosystems. We thank their authors for making these resources available.
