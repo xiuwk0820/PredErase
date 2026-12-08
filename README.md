@@ -7,7 +7,7 @@
 
 Waikit Xiu · Qiang Lu · Junbiao Chen · Ziyu Lin · Zhiwei Chen · Xiying Li · Xinhu Zheng
 
-[**🌐 Project Page**](https://xiuwk0820.github.io/EEA/) · [**Code**](https://github.com/xiuwk0820/EEA) · [**Model**](https://github.com/xiuwk0820/EEA/releases/tag/eea-v1)
+[**Paper**](https://arxiv.org/abs/2612.10996) · [**🌐 Project Page**](https://xiuwk0820.github.io/EEA/) · [**Code**](https://github.com/xiuwk0820/EEA) · [**Model**](https://github.com/xiuwk0820/EEA/releases/tag/eea-v1)
 
 [![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)](#installation)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.9.1-EE4C2C?logo=pytorch&logoColor=white)](#installation)
